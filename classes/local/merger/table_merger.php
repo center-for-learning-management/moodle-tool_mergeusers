@@ -24,6 +24,7 @@
  */
 
 namespace tool_mergeusers\local\merger;
+
 /**
  * This interface introduces the concept of table merger: a tool for merging
  * records of the given users to merge.
