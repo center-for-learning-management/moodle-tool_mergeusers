@@ -30,21 +30,19 @@ use xmldb_table;
  * @author    Jordi Pujol Ahulló <jordi.pujol@urv.cat>
  * @copyright Universitat Rovira i Virgili (https://www.urv.cat)
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \tool_mergeusers\local\merger\generic_table_merger
  */
 final class generic_table_merger_test extends advanced_testcase {
-    /** @var int id of the user to keep in the merge. */
+    /** @var int User ID to keep. */
     public const USER_TO_KEEP = 1;
-
-    /** @var int id of the user to remove in the merge. */
+    /** @var int User ID to remove. */
     public const USER_TO_REMOVE = 2;
-
-    /** @var string name of the temporary table used for testing. */
+    /** @var string Table name for testing. */
     public const TABLE_NAME_FOR_TESTING = 'generic_table_merger_test';
 
-    /** @var array data passed to the generic_table_merger to perform the merge. */
+    /** @var array Data for table merger. */
     private array $datafortablemerger;
-
-    /** @var generic_table_merger the merger instance under test. */
+    /** @var generic_table_merger Table merger instance. */
     private generic_table_merger $merger;
 
     public function setUp(): void {
@@ -77,13 +75,13 @@ final class generic_table_merger_test extends advanced_testcase {
     }
 
     /**
-     * Test merging table records when there are no conflicting records.
+     * Test merge without conflicting records.
      *
+     * @param object|null $record The record to insert before merge.
+     * @param bool $withlog Whether a log entry is expected.
      * @group tool_mergeusers
      * @group tool_mergeusers_generic_tablemerger
      * @dataProvider without_conflicting_records_provider
-     * @param object|null $record an optional pre-existing record to insert before merging
-     * @param bool $withlog whether the merge is expected to produce a log entry
      * @throws dml_exception
      * @throws moodle_exception
      * @throws ddl_exception
@@ -134,6 +132,11 @@ final class generic_table_merger_test extends advanced_testcase {
         $this->assertCount(1, $matchinglogs);
     }
 
+    /**
+     * Data provider for test_merge_without_conflicting_records.
+     *
+     * @return array
+     */
     public static function without_conflicting_records_provider(): array {
         return [
             'no records for users' => [null, false],
@@ -157,12 +160,12 @@ final class generic_table_merger_test extends advanced_testcase {
     }
 
     /**
-     * Test merging table records when a conflicting record already exists.
+     * Test merge with conflicting records.
      *
+     * @param bool $informedindex Whether the compound index is informed.
      * @group tool_mergeusers
      * @group tool_mergeusers_generic_tablemerger
      * @dataProvider with_conflicting_records_provider
-     * @param bool $informedindex whether the compound index is informed in the merge data
      * @throws dml_exception
      * @throws moodle_exception
      */
@@ -205,6 +208,11 @@ final class generic_table_merger_test extends advanced_testcase {
         $this->assertEmpty($errormessages);
     }
 
+    /**
+     * Data provider for test_merge_with_conflicting_records.
+     *
+     * @return array
+     */
     public static function with_conflicting_records_provider(): array {
         return [
             'with informed compound index' => [true],

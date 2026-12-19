@@ -29,10 +29,11 @@ use tool_mergeusers\local\user_merger;
  * @author    Jordi Pujol-Ahulló <jordi.pujol@urv.cat>
  * @copyright 2025 onwards to Universitat Rovira i Virgili
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \tool_mergeusers\local\user_merger
  */
 final class after_merged_all_tables_test extends advanced_testcase {
     /**
-     * Tests that a custom callback registered for the after_merged_all_tables hook is invoked.
+     * Test custom callback for after_merged_all_tables hook is invoked.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_after_merge_hook
@@ -57,7 +58,7 @@ final class after_merged_all_tables_test extends advanced_testcase {
     }
 
     /**
-     * Tests that a custom callback registered for the after_merged_all_tables hook can record an error message.
+     * Test custom callback for after_merged_all_tables hook records an error message.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_after_merge_hook
@@ -82,7 +83,7 @@ final class after_merged_all_tables_test extends advanced_testcase {
     /**
      * Prepares a hook callback definition to test the after_merged_all_tables hook.
      *
-     * @param string $hooksfilename the filename (relative to the fixtures directory) with the hook definitions
+     * @param string $hooksfilename The hooks configuration filename.
      * @return void
      * @throws coding_exception
      */

@@ -15,13 +15,16 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Unit tests for merging assignment grades.
+ * Tests for assignment merging.
  *
  * @package    tool_mergeusers
+ * @copyright  2024 Andrew Hancox <andrewdchancox@googlemail.com>
  * @author     Andrew Hancox <andrewdchancox@googlemail.com>
- * @copyright  Universitat Rovira i Virgili (https://www.urv.cat)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \tool_mergeusers\local\user_merger
  */
+
+namespace tool_mergeusers;
 
 use tool_mergeusers\local\user_merger;
 
@@ -31,9 +34,10 @@ global $CFG;
 require_once("$CFG->dirroot/mod/assign/tests/generator.php");
 
 /**
- * Class assign_test
+ * Tests for assignment merging.
+ * @covers \tool_mergeusers\local\user_merger
  */
-final class assign_test extends advanced_testcase {
+final class assign_test extends \advanced_testcase {
     use \mod_assign_test_generator;
 
     public function setUp(): void {
@@ -58,7 +62,7 @@ final class assign_test extends advanced_testcase {
         $assign = $this->create_instance($course);
 
         // Give a grade to student 1.
-        $data = new stdClass();
+        $data = new \stdClass();
         $data->grade = '75.0';
         $assign->testable_apply_grade_to_user($data, $student2->id, 0);
 
@@ -104,10 +108,11 @@ final class assign_test extends advanced_testcase {
 
     /**
      * Utility method to get the grade for a user.
-     * @param stdClass $user the user to get the grade for
-     * @param testable_assign $assign the assign instance
-     * @param stdClass $course the course the assign belongs to
-     * @return string the user's grade as a string
+     *
+     * @param stdClass $user The user object.
+     * @param testable_assign $assign The assignment instance.
+     * @param stdClass $course The course object.
+     * @return string The grade string.
      */
     private function get_user_assign_grade($user, $assign, $course) {
         $gradebookgrades = \grade_get_grades($course->id, 'mod', 'assign', $assign->get_instance()->id, $user->id);
@@ -123,7 +128,7 @@ final class assign_test extends advanced_testcase {
      * @group tool_mergeusers_assign
      * @throws dml_exception
      */
-    public function test_failed_merged_for_missing_course_module() {
+    public function test_failed_merged_for_missing_course_module(): void {
         global $DB;
 
         $course = $this->getDataGenerator()->create_course();
@@ -132,7 +137,7 @@ final class assign_test extends advanced_testcase {
         $assign = $this->create_instance($course);
 
         // Give a grade to student 1.
-        $data = new stdClass();
+        $data = new \stdClass();
         $data->grade = '75.0';
         $assign->testable_apply_grade_to_user($data, $student2->id, 0);
 
@@ -183,7 +188,7 @@ final class assign_test extends advanced_testcase {
      * @group tool_mergeusers_assign
      * @throws dml_exception
      */
-    public function test_failed_merged_for_missing_module_record() {
+    public function test_failed_merged_for_missing_module_record(): void {
         global $DB;
 
         $course = $this->getDataGenerator()->create_course();
@@ -192,7 +197,7 @@ final class assign_test extends advanced_testcase {
         $assign = $this->create_instance($course);
 
         // Give a grade to student 1.
-        $data = new stdClass();
+        $data = new \stdClass();
         $data->grade = '75.0';
         $assign->testable_apply_grade_to_user($data, $student2->id, 0);
 

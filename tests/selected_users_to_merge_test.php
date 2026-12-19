@@ -28,10 +28,11 @@ use tool_mergeusers\local\user_merger;
  * @author    Jordi Pujol-Ahulló <jordi.pujol@urv.cat>
  * @copyright 2025 onwards to Universitat Rovira i Virgili (https://www.urv.cat)
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \tool_mergeusers\local\selected_users_to_merge
  */
 final class selected_users_to_merge_test extends basic_testcase {
     /**
-     * Test that instantiating selected_users_to_merge creates the session attribute.
+     * Test initialization creates session attribute.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_selected_users
@@ -49,7 +50,7 @@ final class selected_users_to_merge_test extends basic_testcase {
     }
 
     /**
-     * Test that the from and to users can be set and unset individually.
+     * Test single users are set and unset.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_selected_users
@@ -76,7 +77,7 @@ final class selected_users_to_merge_test extends basic_testcase {
     }
 
     /**
-     * Test that clearing the selection unsets both selected users.
+     * Test selected users are cleared.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_selected_users

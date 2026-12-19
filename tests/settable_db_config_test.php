@@ -26,10 +26,11 @@ use tool_mergeusers\local\settable_db_config;
  * @author    Jordi Pujol-Ahulló <jordi.pujol@urv.cat>
  * @copyright 2025 onwards to Universitat Rovira i Virgili
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \tool_mergeusers\local\settable_db_config
  */
 final class settable_db_config_test extends basic_testcase {
     /**
-     * Test that a settable_db_config is empty when constructed without settings.
+     * Test that config is initialized empty.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_settable_db_config
@@ -40,7 +41,7 @@ final class settable_db_config_test extends basic_testcase {
     }
 
     /**
-     * Test that a settable_db_config is initialized with the given valid settings.
+     * Test that config is initialized with valid settings.
      *
      * @group tool_mergeusers
      * @group tool_mergeusers_settable_db_config
@@ -53,15 +54,15 @@ final class settable_db_config_test extends basic_testcase {
     }
 
     /**
-     * Test that a settable_db_config setting can (or cannot) be overridden after creation.
+     * Test that config settings can be overridden.
      *
+     * @param string $settingname The setting name to test.
+     * @param mixed $firstvalue The initial value.
+     * @param mixed $secondvalue The value to set.
+     * @param mixed $expectedvalue The expected final value.
      * @group tool_mergeusers
      * @group tool_mergeusers_settable_db_config
      * @dataProvider override_setting_provider
-     * @param string $settingname the name of the setting to test
-     * @param mixed $firstvalue the initial value of the setting
-     * @param mixed $secondvalue the value to attempt to override the setting with
-     * @param mixed $expectedvalue the value the setting is expected to have afterwards
      */
     public function test_config_override_specific_setting(
         string $settingname,
@@ -76,6 +77,11 @@ final class settable_db_config_test extends basic_testcase {
         $this->assertEquals($expectedvalue, $config->{$settingname});
     }
 
+    /**
+     * Data provider for test_config_override_specific_setting.
+     *
+     * @return array
+     */
     public static function override_setting_provider(): array {
         return [
             'alwaysrollback is settable' => [
